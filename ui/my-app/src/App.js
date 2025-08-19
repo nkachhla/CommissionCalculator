@@ -1,12 +1,34 @@
 import logo from './logo.svg';
 import './App.css';
 
-function calculate(){
-  // Get calculation from the backend
-  // Update results area
-}
+
 
 function App() {
+
+  const [form, setForm] = useState({
+    localSalesCount: 0,
+    foreignSalesCount: 0,
+    averageSaleAmount: 0
+  });
+  const [result, setResult] = useState(null);
+  
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const response = await fetch('http://localhost:5000/Commision', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        localSalesCount: Number(form.localSalesCount),
+        foreignSalesCount: Number(form.foreignSalesCount),
+        averageSaleAmount: Number(form.averageSaleAmount)
+      })
+    });
+    const data = await response.json();
+    setResult(data);
+
+  };
 
   const totalFcamaraCommission = 50;
   const totalCompetitorCommission = 10;
@@ -15,7 +37,7 @@ function App() {
       <header className="App-header">
         <div>
         </div>
-        <form action={calculate}>
+        <form action={handleSubmit}>
           <label for="localSalesCount">Local Sales Count</label>  
           <input name="localSalesCount" /><br />
 

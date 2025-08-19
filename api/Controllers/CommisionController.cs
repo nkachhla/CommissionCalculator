@@ -1,3 +1,5 @@
+using FCamara.CommissionCalculator.Models;
+using FCamara.CommissionCalculator.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FCamara.CommissionCalculator.Controllers
@@ -6,28 +8,19 @@ namespace FCamara.CommissionCalculator.Controllers
     [Route("[controller]")]
     public class CommisionController : ControllerBase
     {
+        private readonly ICommissionCalculationService _commissionCalculationService;
+
+        public CommisionController(ICommissionCalculationService commissionCalculationService)
+        {
+            _commissionCalculationService = commissionCalculationService;
+        }
+
         [ProducesResponseType(typeof(CommissionCalculationResponse), 200)]
         [HttpPost]
         public IActionResult Calculate(CommissionCalculationRequest calculationRequest)
         {
-            return Ok(new CommissionCalculationResponse() { 
-                FCamaraCommissionAmount = 999,
-                CompetitorCommissionAmount = 100
-            });
+            var result = _commissionCalculationService.Calculate(calculationRequest);
+            return Ok(result);
         }
-    }
-
-    public class CommissionCalculationRequest
-    {
-        public int LocalSalesCount { get; set; }
-        public int ForeignSalesCount { get; set; }
-        public decimal AverageSaleAmount { get; set; }
-    }
-
-    public class CommissionCalculationResponse
-    {
-        public decimal FCamaraCommissionAmount { get; set; }
-
-        public decimal CompetitorCommissionAmount { get; set; }
     }
 }
